@@ -33,7 +33,9 @@ fu ambicmdlesser#expand(key, opts = {}) abort
 	end
 
 	let completed = call(get(a:opts, 'matcher', function('ambicmdlesser#default_matcher')), [cmds, cmd])
-	if completed != v:null
+	" Rewriting a command into the same name only deletes and retypes it, which
+	" makes the cmdline (and any completion menu) flicker.
+	if completed != v:null && completed !=# cmd
 		retu repeat("\<bs>", strcharlen(cmd)) .. completed .. a:key
 	end
 	retu a:key
